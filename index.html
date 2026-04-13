@@ -4,29 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Iftitah Portfolio</title>
-  <link href= "styles.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital@1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital@1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
 </head>
 <body>
 
 <!-- NAVBAR -->
-<nav class="navbar">
-  <div class="logo">
-    <!-- ganti src ke assets/logo.png kamu -->
-    <img src="assets/logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="logo">
-    <span style="display:none; color:#EBFFFC; font-family:'Space Mono',monospace; font-size:16px; font-weight:700;">&lt;IF/&gt;</span>
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+  <div class="container-fluid px-4">
+    <div class="logo">
+      <img src="assets/logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" alt="logo" width="46">
+      <span style="display:none; color:#EBFFFC; font-family:'Space Mono',monospace; font-size:16px; font-weight:700;">&lt;IF/&gt;</span>
+    </div>
+    <!-- Bootstrap Toggler for mobile -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="bi bi-list" style="color:var(--text); font-size:24px;"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <ul class="nav-links navbar-nav gap-lg-4 gap-2 py-2 py-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
   </div>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
 </nav>
 
 <!-- SIDE SCROLL NAV -->
-<nav class="side-nav" id="sideNav"></nav>
-<div class="scroll-hint">SCROLL</div>
+<nav class="side-nav d-none d-lg-flex" id="sideNav"></nav>
+<div class="scroll-hint d-none d-lg-flex">SCROLL</div>
 
 <!-- ── HOME / ABOUT ── -->
 <section id="home">
@@ -41,9 +51,18 @@
       Informatics at FMIPA USK, where I focus on software
       development and problem solving.
     </p>
+
+    <!-- Bootstrap Badge row -->
+    <div class="d-flex flex-wrap gap-2 mb-4 reveal">
+      <span class="badge-custom">2408107010065</span>
+      <span class="badge-custom"><i class="bi bi-mortarboard-fill me-1"></i>FMIPA USK</span>
+      <span class="badge-custom"><i class="bi bi-code-slash me-1"></i>Informatics</span>
+    </div>
+
     <p class="intro-p reveal" style="color: var(--muted); font-style: italic; font-size:15px;">
       More about me. . .
     </p>
+
   </div>
 
   <div class="photo-wrapper reveal">
@@ -53,6 +72,250 @@
          alt="Iftitah Photo">
     <div class="photo-placeholder" style="display:none;">your photo here</div>
   </div>
+</section>
+
+<!-- ── SKILLS TABLE SECTION ── -->
+<section id="skills">
+  <div class="section-tag reveal">Skills /&gt;</div>
+  <h2 class="reveal mb-5">Technical <span class="accent">Skills</span></h2>
+
+  <!-- Bootstrap Tabs for skill categories -->
+  <ul class="nav nav-tabs skill-tabs reveal mb-4" id="skillTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all-pane" type="button" role="tab">All</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="dev-tab" data-bs-toggle="tab" data-bs-target="#dev-pane" type="button" role="tab">Development</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="design-tab" data-bs-toggle="tab" data-bs-target="#design-pane" type="button" role="tab">Design</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tools-tab" data-bs-toggle="tab" data-bs-target="#tools-pane" type="button" role="tab">Tools</button>
+    </li>
+  </ul>
+
+  <div class="tab-content reveal" id="skillTabContent">
+
+    <!-- ALL -->
+    <div class="tab-pane fade show active" id="all-pane" role="tabpanel">
+      <div class="table-responsive">
+        <table class="table skill-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Skill</th>
+              <th scope="col">Category</th>
+              <th scope="col">Proficiency</th>
+              <th scope="col">Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td><i class="bi bi-filetype-html me-2 text-accent"></i>HTML & CSS</td>
+              <td><span class="cat-badge cat-dev">Development</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 90%"></div>
+                </div>
+              </td>
+              <td>Advanced</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><i class="bi bi-filetype-js me-2 text-accent"></i>JavaScript</td>
+              <td><span class="cat-badge cat-dev">Development</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                </div>
+              </td>
+              <td>Intermediate</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td><i class="bi bi-filetype-py me-2 text-accent"></i>Python</td>
+              <td><span class="cat-badge cat-dev">Development</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 70%"></div>
+                </div>
+              </td>
+              <td>Intermediate</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td><i class="bi bi-vector-pen me-2 text-accent"></i>Figma</td>
+              <td><span class="cat-badge cat-design">Design</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 85%"></div>
+                </div>
+              </td>
+              <td>Advanced</td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td><i class="bi bi-phone me-2 text-accent"></i>UI/UX Design</td>
+              <td><span class="cat-badge cat-design">Design</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 70%"></div>
+                </div>
+              </td>
+              <td>Intermediate</td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td><i class="bi bi-git me-2 text-accent"></i>Git & GitHub</td>
+              <td><span class="cat-badge cat-tools">Tools</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 72%"></div>
+                </div>
+              </td>
+              <td>Intermediate</td>
+            </tr>
+            <tr>
+              <td>07</td>
+              <td><i class="bi bi-database me-2 text-accent"></i>MySQL</td>
+              <td><span class="cat-badge cat-tools">Tools</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 78%"></div>
+                </div>
+              </td>
+              <td>Advanced</td>
+            </tr>
+            <tr>
+              <td>08</td>
+              <td><i class="bi bi-code-slash me-2"></i>C</td>
+              <td><span class="cat-badge cat-dev">Development</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 78%"></div>
+                </div>
+              </td>
+              <td>Advanced</td>
+            </tr>
+            <tr>
+              <td>09</td>
+              <td><i class="bi bi-bootstrap me-2 text-accent"></i>Bootstrap</td>
+              <td><span class="cat-badge cat-dev">Development</span></td>
+              <td>
+                <div class="progress skill-progress">
+                  <div class="progress-bar" role="progressbar" style="width: 30%"></div>
+                </div>
+              </td>
+              <td>Beginner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DEVELOPMENT -->
+    <div class="tab-pane fade" id="dev-pane" role="tabpanel">
+      <div class="table-responsive">
+        <table class="table skill-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Skill</th><th>Proficiency</th><th>Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td><i class="bi bi-filetype-html me-2 text-accent"></i>HTML & CSS</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:90%"></div></div></td>
+              <td>Advanced</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><i class="bi bi-filetype-js me-2 text-accent"></i>JavaScript</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:75%"></div></div></td>
+              <td>Intermediate</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td><i class="bi bi-filetype-py me-2 text-accent"></i>Python</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:70%"></div></div></td>
+              <td>Intermediate</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td><i class="bi bi-code-slash me-2"></i>C</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" role="progressbar" style="width: 78%"></div></div></td>
+              <td>Advanced</td>
+            </tr>
+
+            <tr>
+              <td>05</td>
+              <td><i class="bi bi-bootstrap me-2 text-accent"></i>Bootstrap</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:30%"></div></div></td>
+              <td>Beginner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DESIGN -->
+    <div class="tab-pane fade" id="design-pane" role="tabpanel">
+      <div class="table-responsive">
+        <table class="table skill-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Skill</th><th>Proficiency</th><th>Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td><i class="bi bi-vector-pen me-2 text-accent"></i>Figma</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:85%"></div></div></td>
+              <td>Advanced</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><i class="bi bi-phone me-2 text-accent"></i>UI/UX Design</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:80%"></div></div></td>
+              <td>Advanced</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="tab-pane fade" id="tools-pane" role="tabpanel">
+      <div class="table-responsive">
+        <table class="table skill-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Skill</th><th>Proficiency</th><th>Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td><i class="bi bi-git me-2 text-accent"></i>Git & GitHub</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:72%"></div></div></td>
+              <td>Intermediate</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><i class="bi bi-database me-2 text-accent"></i>MySQL</td>
+              <td><div class="progress skill-progress"><div class="progress-bar" style="width:78%"></div></div></td>
+              <td>Advanced</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /tab-content -->
 </section>
 
 <!-- ── PROJECTS ── -->
@@ -143,22 +406,70 @@
     <p class="reveal">
       Feel free to reach out!
     </p>
+
+    <!-- Bootstrap Card for contact info -->
+    <div class="card contact-card reveal mb-4">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-12 col-sm-6">
+            <div class="contact-info-item">
+              <i class="bi bi-envelope-fill"></i>
+              <div>
+                <small>Email</small>
+                <p>iftitah@email.com</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6">
+            <div class="contact-info-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <div>
+                <small>Location</small>
+                <p>Banda Aceh, Indonesia</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6">
+            <div class="contact-info-item">
+              <i class="bi bi-mortarboard-fill"></i>
+              <div>
+                <small>University</small>
+                <p>FMIPA USK</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6">
+            <div class="contact-info-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <div>
+                <small>Status</small>
+                <p>Available for work</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="contact-links reveal">
-      <a href="mailto:iftitah@email.com" class="contact-link">
-      <img src="assets/gmail.svg" width="60"> 
+      <a href="mailto:iftitah@email.com" class="contact-link" data-bs-toggle="tooltip" data-bs-placement="top" title="Send Email">
+        <img src="assets/gmail.svg" width="60">
       </a>
-      <a href="#" class="contact-link">
-      <img src="assets/linkedin.svg" width="60"> 
+      <a href="#" class="contact-link" data-bs-toggle="tooltip" data-bs-placement="top" title="LinkedIn">
+        <img src="assets/linkedin.svg" width="60">
       </a>
-      <a href="#" class="contact-link">
-      <img src="assets/github.svg" width="60"> 
+      <a href="#" class="contact-link" data-bs-toggle="tooltip" data-bs-placement="top" title="GitHub">
+        <img src="assets/github.svg" width="60">
       </a>
-      <a href="#" class="contact-link">
-      <img src="assets/instagram.svg" width="60"> 
+      <a href="#" class="contact-link" data-bs-toggle="tooltip" data-bs-placement="top" title="Instagram">
+        <img src="assets/instagram.svg" width="60">
       </a>
     </div>
   </div>
 </section>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
